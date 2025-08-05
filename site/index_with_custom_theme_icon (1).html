@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<title>mido to explain</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+            color: #000;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #444;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            background-color: #666;
+        }
+        section {
+            padding: 40px;
+            margin: 0;
+        }
+        .شرح { background-color: #fff0f0; }
+        .معلومات { background-color: #f0fff0; }
+        .تحميل { background-color: #f0f8ff; }
+        .مشاكل { background-color: #fffbe0; }
+        .mods { background-color: #f5f0ff; }
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        p {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .dark-mode {
+            background-color: #121212;
+            color: #b78aff;
+        }
+        .dark-mode nav { background-color: #222; }
+        .dark-mode nav a { color: #b78aff; }
+        .dark-mode section.شرح { background-color: #2a1a1a; }
+        .dark-mode section.معلومات { background-color: #1a2a1a; }
+        .dark-mode section.تحميل { background-color: #1a1a2a; }
+        .dark-mode section.مشاكل { background-color: #2a2a1a; }
+        .dark-mode section.mods { background-color: #2a1a2a; }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+        }
+        .red { color: red; }
+        .purple { color: #6a0dad; }
+        button.toggle-mode {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+<button aria-label="Toggle dark mode" id="theme-toggle" style="position: fixed; top: 10px; left: 10px; background: none; border: none; cursor: pointer;">
+<span id="theme-icon">
+<!-- أيقونة الشمس افتراضيًا -->
+<svg fill="orange" height="32" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4.5a1 1 0 0 1 1-1h0a1 1 0 1 1-2 0h0a1 1 0 0 1 1 1zm6.364 1.636a1 1 0 0 1 1.414-1.414h0a1 1 0 0 1-1.414 1.414zm-12.728 0A1 1 0 0 1 6.05 4.722h0a1 1 0 0 1 1.414 1.414zM4.5 12a1 1 0 0 1-1-1h0a1 1 0 1 1 0 2h0a1 1 0 0 1 1-1zm15 0a1 1 0 0 1-1-1h0a1 1 0 1 1 0 2h0a1 1 0 0 1 1-1zm-2.636 6.364a1 1 0 0 1 1.414 1.414h0a1 1 0 0 1-1.414-1.414zm-9.192 0a1 1 0 0 1 1.414 1.414h0a1 1 0 1 1-1.414-1.414zM12 19.5a1 1 0 0 1 1 1h0a1 1 0 1 1-2 0h0a1 1 0 0 1 1-1zm0-13a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"></path>
+</svg>
+</span>
+</button>
+<script>
+  const toggleButton = document.getElementById("theme-toggle");
+  const iconSpan = document.getElementById("theme-icon");
+
+  const sunIcon = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="orange" viewBox="0 0 24 24">
+      <path d="M12 4.5a1 1 0 0 1 1-1h0a1 1 0 1 1-2 0h0a1 1 0 0 1 1 1zm6.364 1.636a1 1 0 0 1 1.414-1.414h0a1 1 0 0 1-1.414 1.414zm-12.728 0A1 1 0 0 1 6.05 4.722h0a1 1 0 0 1 1.414 1.414zM4.5 12a1 1 0 0 1-1-1h0a1 1 0 1 1 0 2h0a1 1 0 0 1 1-1zm15 0a1 1 0 0 1-1-1h0a1 1 0 1 1 0 2h0a1 1 0 0 1 1-1zm-2.636 6.364a1 1 0 0 1 1.414 1.414h0a1 1 0 0 1-1.414-1.414zm-9.192 0a1 1 0 0 1 1.414 1.414h0a1 1 0 1 1-1.414-1.414zM12 19.5a1 1 0 0 1 1 1h0a1 1 0 1 1-2 0h0a1 1 0 0 1 1-1zm0-13a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>
+    </svg>
+  `;
+
+  const moonIcon = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#b78aff" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 0111.21 3 7 7 0 0012 17a7 7 0 009-4.21z"/>
+    </svg>
+  `;
+
+  toggleButton.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    const isDark = document.body.classList.contains("dark-mode");
+    iconSpan.innerHTML = isDark ? moonIcon : sunIcon;
+  });
+</script>
+
+
+<header>
+<img alt="Dexter Logo" src="assets/dexter_logo.png" style="width: 100px; height: 100px; border-radius: 50%;"/>mido to explain</header>
+<nav>
+<a href="#شرح">الشرح</a>
+<a href="#معلومات">معلومات</a>
+<a href="#تحميل">تحميل العاب</a>
+<a href="#مشاكل">حل مشاكل</a>
+<a href="#mods">MODS</a>
+<a href="#mobile-fix">Mobile Fix</a>
+<a href="#playstation-learning">Playstation Learning</a>
+<a href="#games">Games</a>
+<a href="#about-me">About Me</a>
+<a href="#windows">Windows</a>
+</nav>
+<section class="شرح" id="شرح">
+<h2>قسم الشرح</h2>
+<p>🔧 <span class="red">وظائف كارت الشاشة:</span> معالجة الرسوميات والألعاب وعرض الفيديو.</p>
+<p>🧠 <span class="red">وظائف المعالج:</span> تنفيذ الأوامر والتحكم في تشغيل البرامج.</p>
+<p>💾 وظائف الرامات: تخزين البيانات المؤقتة لتسريع الأداء.</p>
+<p>💽 وظائف الهارد HDD: تخزين دائم للملفات بسعة كبيرة.</p>
+<p>⚡ وظائف الهارد SSD: تخزين سريع جداً وأداء أفضل من HDD.</p>
+</section>
+<section class="معلومات" id="معلومات">
+<h2 style="font-size: 32px;">قسم المعلومات</h2>
+<!-- 🧟‍♂️ ألعاب الرعب -->
+<h3 style="font-size: 28px; font-weight:bold;">🧟‍♂️ ألعاب الرعب:</h3>
+<ul style="font-size: 24px; font-weight:bold;">
+<li><strong>Resident Evil (سلسلة):</strong> رعب بقاء، قصص زومبي، وحل ألغاز.</li>
+<li><strong>Silent Hill:</strong> أجواء نفسية مرعبة مع بيئة ضبابية.</li>
+<li><strong>Outlast:</strong> لعبة مرعبة من منظور الشخص الأول، بدون قتال.</li>
+<li><strong>Amnesia: The Dark Descent:</strong> رعب نفسي وألغاز مظلمة.</li>
+<li><strong>The Evil Within:</strong> تجربة مرعبة داخل عالم غريب ومشوه.</li>
+<li><strong>Dead Space:</strong> رعب فضائي مع وحوش غريبة وجو خانق.</li>
+<li><strong>P.T. (Playable Teaser):</strong> لعبة قصيرة مرعبة نفسيًا (تم إيقافها لكنها أسطورية).</li>
+<li><strong>Until Dawn:</strong> لعبة رعب تفاعلية تعتمد على اختيارات اللاعب.</li>
+<li><strong>Little Nightmares:</strong> رعب بأسلوب فني فريد وعوالم كابوسية.</li>
+</ul>
+<!-- 🧩 ألعاب الألغاز -->
+<h3 style="font-size: 28px; font-weight:bold;">🧩 ألعاب الألغاز:</h3>
+<ul style="font-size: 24px; font-weight:bold;">
+<li><strong>Portal 1 &amp; 2:</strong> ألغاز تعتمد على بوابات تنقل زمنية.</li>
+<li><strong>The Witness:</strong> لعبة ألغاز في جزيرة مفتوحة برسومات فنية.</li>
+<li><strong>Inside:</strong> لعبة ألغاز مظلمة وسوداوية بأسلوب سردي عميق.</li>
+<li><strong>LIMBO:</strong> لعبة ألغاز ثنائية الأبعاد بأجواء قاتمة.</li>
+<li><strong>It Takes Two:</strong> لعبة ألغاز وتعاون ثنائية مع قصة عائلية.</li>
+<li><strong>Catherine:</strong> لعبة ألغاز نفسية بعناصر درامية.</li>
+<li><strong>Baba Is You:</strong> لعبة منطقية حيث تتحكم في قوانين اللعبة!</li>
+<li><strong>Human: Fall Flat:</strong> لعبة ألغاز تعتمد على الفيزياء.</li>
+<li><strong>Machinarium:</strong> لعبة مغامرة وألغاز بأسلوب رسوم متحركة.</li>
+</ul>
+</section>
+<section class="تحميل" id="تحميل">
+<p>✔ موقع: wifi4games.com</p>
+<h2>قسم تحميل الألعاب</h2>
+<p>✔ موقع: oceanofgames.com</p>
+<p>✔ موقع: igg-games.com</p>
+<p>✔ موقع: fitgirl-repacks.site</p>
+<p>✔ موقع: skidrowreloaded.com</p>
+<p>✔ موقع: steamunlocked.net</p>
+</section>
+<section class="مشاكل" id="مشاكل">
+<h2 style="font-size: 30px; font-weight: bold;">قسم حل مشاكل الألعاب</h2>
+<p style="font-size: 24px; font-weight: bold;">🛠 مشاكل ملفات DLL الناقصة.</p>
+<p style="font-size: 24px; font-weight: bold;">🔧 مشاكل عدم تشغيل الألعاب بسبب كرت الشاشة أو المعالج.</p>
+<p style="font-size: 24px; font-weight: bold;">📥 مشاكل التثبيت وظهور رسائل الخطأ.</p>
+<p style="font-size: 24px; font-weight: bold;">💡 الحل: تحميل البرامج التالية (DirectX – Visual C++ – .NET Framework).</p>
+<p style="font-size: 24px; font-weight: bold;">📹 فيديوهات لحل المشاكل:</p>
+<iframe allowfullscreen="" height="215" src="https://www.youtube.com/embed/hGYPCfJGPoM" width="360"></iframe>
+<iframe allowfullscreen="" height="215" src="https://www.youtube.com/embed/un4QhQ0zOgg" width="360"></iframe>
+<iframe allowfullscreen="" height="215" src="https://www.youtube.com/embed/yD6hDfZ5ffA" width="360"></iframe>
+<h3 style="font-size: 30px; font-weight: bold;">💻 تسريع لعبة ببجي على الكمبيوتر (GameLoop):</h3>
+<ol>
+<li style="font-size: 24px; font-weight: bold;"><strong>التأكد من متطلبات النظام:</strong> معالج i5، RAM 8GB، كارت شاشة GTX 960 أو Radeon R7 370، مساحة 40GB.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تحميل وتثبيت GameLoop:</strong> من الموقع الرسمي.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تحميل لعبة ببجي من داخل المحاكي.</strong></li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تحسين أداء المحاكي:</strong>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">ضبط عدد النواة وRAM</li>
+<li style="font-size: 24px; font-weight: bold;">تعديل إعدادات الرسومات داخل اللعبة</li>
+<li style="font-size: 24px; font-weight: bold;">إغلاق البرامج بالخلفية وتنظيف النظام</li>
+</ul>
+</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>استخدام أدوات مثل GFX Tool (اختياري وحذر).</strong></li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تحسين الاتصال بالإنترنت:</strong> يفضل الاتصال السلكي.</li>
+</ol>
+<p style="font-size: 24px; font-weight: bold;"><strong>ملاحظات:</strong> جرب إعدادات متعددة، وإذا استمرت المشكلة راجع دعم Tencent أو منتديات اللاعبين.</p>
+</section>
+<section class="mods" id="mods">
+<h2>قسم المودات MODS</h2>
+<p>🌐 موقع مودات GTA: <a href="https://www.gta5-mods.com" target="_blank">gta5-mods.com</a></p>
+<p>🛠 مواقع مودات أخرى: nexusmods.com - moddb.com</p>
+<p>📂 البرامج المطلوبة: تحميل برنامج Open IV - ملف hook V .NET - ملف hook V</p>
+<p>📌 طريقة التركيب: نسخ ملفات المود إلى مجلد اللعبة مع التأكد من وجود البرامج المطلوبة.</p>
+</section>
+<section class="مشاكل" id="mobile-fix">
+<h2 style="font-size: 30px; font-weight: bold;">قسم حلول مشاكل الموبايل 📱</h2>
+<p style="font-size: 24px; font-weight: bold;">📶 مشكلة ضعف الشبكة: تأكد من تحديث النظام وتهيئة إعدادات الشبكة.</p>
+<p style="font-size: 24px; font-weight: bold;">🔋 استنزاف البطارية السريع: إغلاق التطبيقات في الخلفية وتفعيل وضع توفير الطاقة.</p>
+<p style="font-size: 24px; font-weight: bold;">🛠 مشكلة توقف التطبيقات: امسح ذاكرة التخزين المؤقت وأعد تثبيت التطبيق.</p>
+<p style="font-size: 24px; font-weight: bold;">📦 مشكلة امتلاء المساحة: احذف الملفات المؤقتة والتطبيقات غير الضرورية.</p>
+<p style="font-size: 24px; font-weight: bold;">🎮 مشاكل الألعاب على الموبايل:</p>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">❗ عدم التوافق: تحقق من متطلبات اللعبة.</li>
+<li style="font-size: 24px; font-weight: bold;">🐢 بطء الأداء: أغلق التطبيقات الأخرى وفعّل الأداء العالي.</li>
+<li style="font-size: 24px; font-weight: bold;">🌐 مشاكل الاتصال: تأكد من الإنترنت أو جرّب شبكة أخرى.</li>
+</ul>
+<h3 style="font-size: 30px; font-weight: bold;">📱 تسريع لعبة ببجي موبايل:</h3>
+<ul>
+<li style="font-size: 24px; font-weight: bold;"><strong>تحسين إعدادات اللعبة:</strong>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">خفض الرسوميات</li>
+<li style="font-size: 24px; font-weight: bold;">ضبط حساسية الكاميرا والتصويب</li>
+</ul>
+</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تحسين الاتصال:</strong>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">تأكد من استقرار الإنترنت</li>
+<li style="font-size: 24px; font-weight: bold;">تجنب أوقات الذروة</li>
+<li style="font-size: 24px; font-weight: bold;">استخدام أدوات لتقليل Ping</li>
+</ul>
+</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تنظيف الهاتف:</strong>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">مسح ذاكرة التخزين المؤقت</li>
+<li style="font-size: 24px; font-weight: bold;">إلغاء التطبيقات غير المستخدمة</li>
+<li style="font-size: 24px; font-weight: bold;">إعادة التشغيل</li>
+</ul>
+</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>تطبيقات تحسين الأداء:</strong> GFX Tool (بحذر) وتطبيقات موثوقة أخرى.</li>
+</ul>
+<p style="font-size: 24px; font-weight: bold;"><strong>ملاحظات إضافية:</strong> تأكد من توافق الجهاز، تحديث اللعبة، ويمكن شحن الشدات من موقع <a href="https://www.midasbuy.com" target="_blank">Midasbuy</a>.</p>
+</section>
+<section class="معلومات" id="playstation-learning">
+<h2 style="font-size: 30px; font-weight: bold;">قسم Playstation Learning 🎮</h2>
+<h3 style="font-size: 30px; font-weight: bold;">حل مشاكل PS3:</h3>
+<p style="font-size: 24px; font-weight: bold;">لحل مشاكل بلايستيشن 3، يمكنك تجربة عدة طرق، من إعادة تشغيل الجهاز إلى استعادة النظام إلى إعدادات المصنع.</p>
+<ul>
+<li style="font-size: 24px; font-weight: bold;"><strong>1. إعادة تشغيل الجهاز:</strong> قد تكون المشكلة بسيطة وتحل بمجرد إعادة التشغيل.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>2. الوضع الآمن:</strong> اضغط باستمرار على زر التشغيل حتى تسمع ثلاث صفارات. استخدم خيارات مثل:
+                <ul>
+<li style="font-size: 24px; font-weight: bold;">استرجاع ملف النظام</li>
+<li style="font-size: 24px; font-weight: bold;">إعادة بناء قاعدة البيانات</li>
+<li style="font-size: 24px; font-weight: bold;">استعادة نظام PS3</li>
+</ul>
+</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>3. استعادة النظام:</strong> يعيد الجهاز إلى إعدادات المصنع (سيؤدي لحذف البيانات).</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>4. فحص القرص الصلب:</strong> إذا كانت هناك مشاكل في تحميل الألعاب، قد يكون القرص تالفًا.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>5. فحص الاتصال بالإنترنت:</strong> تأكد من كابل الإيثرنت وأعد تشغيل الراوتر.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>6. الاستعانة بفني:</strong> إذا لم تنجح الخطوات، يُفضل الرجوع لفني متخصص.</li>
+</ul>
+<p style="font-size: 24px; font-weight: bold;"><strong>ملاحظات إضافية:</strong></p>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">تحديث النظام باستمرار</li>
+<li style="font-size: 24px; font-weight: bold;">حذف الكاش</li>
+<li style="font-size: 24px; font-weight: bold;">التحقق من تحديثات الألعاب</li>
+<li style="font-size: 24px; font-weight: bold;">مشكلة "ضوء الموت الأصفر" قد تكون بسبب ارتفاع الحرارة أو عطل بالهاردوير</li>
+</ul>
+<p style="font-size: 24px; font-weight: bold;">🔧 أيضًا يتم شرح تعديل أجهزة PS2/PS3/PS4/PS5 بطريقة مبسطة، وتنزيل الألعاب مجانًا خطوة بخطوة للمبتدئين.</p>
+</section>
+<section class="تحميل" id="games">
+<h2 style="font-size: 30px; font-weight: bold;">قسم الألعاب 🎮🖥</h2>
+<h3 style="font-size: 30px; font-weight: bold;">ألعاب PlayStation 4:</h3>
+<ul>
+<li style="font-size: 24px; font-weight: bold;"><strong>أكشن ومغامرات:</strong> Assassin's Creed Mirage، Resident Evil 4، Elden Ring، GTA V، Odyssey، FINAL FANTASY VII، The Witcher 3، Red Dead Redemption 2، RESIDENT EVIL 2، Crash Bandicoot 4، Far Cry 5، DOOM، Divinity 2، MONSTER HUNTER، Persona 5 Royal، NieR: Automata.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>القتال:</strong> Mortal Kombat 11، TEKKEN 7.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>الرياضة:</strong> FC 25، NBA 2K25، F1 25، Madden NFL 26، NHL 25، PGA Tour 2K23، eFootball، Riders Republic.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>أخرى:</strong> Warzone، Destiny 2، Apex Legends، Fortnite، Genshin Impact، Fall Guys، Rocket League، Warframe، Tower of Fantasy، The Sims 4.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>مستقلة:</strong> Ultros، Sea of Stars، Goodbye Volcano High، Moving Out 2، Spelunky 2، Humanity، Dredge، Kentucky Route Zero، Chants of Sennaar، Cuphead، Tchia، Stray، Kena، Among Us، Sifu.</li>
+</ul>
+<h3 style="font-size: 30px; font-weight: bold;">ألعاب PlayStation 3:</h3>
+<ul>
+<li style="font-size: 24px; font-weight: bold;"><strong>أكشن ومغامرات:</strong> XCOM، Diablo III، Port Royale، Destiny، DEAD ISLAND.</li>
+<li style="font-size: 24px; font-weight: bold;"><strong>أخرى:</strong> Grease Dance (موسيقية).</li>
+</ul>
+<p style="font-size: 24px; font-weight: bold;"><strong>ملاحظات:</strong> بعض الألعاب متوفرة على PS3 وPS4، وبعضها حصري. القائمة غير شاملة وهناك المزيد من الألعاب المميزة.</p>
+</section>
+<section class="معلومات" id="windows">
+<h2 style="font-size: 30px; font-weight: bold;">قسم Windows 🖥</h2>
+<h3 style="font-size: 30px; font-weight: bold;">معلومات عن Windows 10 و Windows 11:</h3>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">🔹 Windows 10: نظام ثابت ومدعوم على نطاق واسع، مناسب للأجهزة القديمة والجديدة.</li>
+<li style="font-size: 24px; font-weight: bold;">🔹 Windows 11: تصميم عصري، أداء أسرع، دعم أفضل للألعاب، يتطلب مواصفات حديثة.</li>
+</ul>
+<h3 style="font-size: 30px; font-weight: bold;">🗝 أكواد تفعيل Windows:</h3>
+<p style="font-size: 24px; font-weight: bold;">Key: N3C4C-6G3WV-9XR66-8848P-YKMQB</p>
+<p style="font-size: 24px; font-weight: bold;">Key: K949M-8N2TP-2H9VY-BVQJR-FC2KM</p>
+<p style="font-size: 24px; font-weight: bold;">Key: DYNKB-BB6WV-C69W3-9FPJG-FVV3B</p>
+<p style="font-size: 24px; font-weight: bold;">ملاحظة: قد تحتاج إلى استخدام موجه الأوامر (CMD) بصلاحيات المسؤول لتفعيل النظام.</p>
+<pre>
+slmgr /ipk &lt;اكتب هنا الكود&gt;
+slmgr /skms kms8.msguides.com
+slmgr /ato
+        </pre>
+<h3 style="font-size: 30px; font-weight: bold;">🧹 خطوات حذف الملفات المؤقتة وتسريع الويندوز:</h3>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">افتح قائمة Run باستخدام Win + R، واكتب: <code>temp</code> ثم احذف كل الملفات.</li>
+<li style="font-size: 24px; font-weight: bold;">كرر الخطوة مع: <code>%temp%</code> و <code>prefetch</code>.</li>
+<li style="font-size: 24px; font-weight: bold;">استخدم أداة تنظيف القرص Disk Cleanup.</li>
+<li style="font-size: 24px; font-weight: bold;">عطّل البرامج التي تعمل عند الإقلاع باستخدام Task Manager.</li>
+<li style="font-size: 24px; font-weight: bold;">احذف البرامج غير الضرورية من لوحة التحكم.</li>
+<li style="font-size: 24px; font-weight: bold;">فعل وضع الأداء العالي High Performance من إعدادات الطاقة.</li>
+</ul>
+<h3 style="font-size: 30px; font-weight: bold;">🛠 نصائح عامة لتسريع Windows:</h3>
+<ul>
+<li style="font-size: 24px; font-weight: bold;">تحديث النظام وبرامج التشغيل باستمرار.</li>
+<li style="font-size: 24px; font-weight: bold;">استخدام SSD بدلاً من HDD إن أمكن.</li>
+<li style="font-size: 24px; font-weight: bold;">إيقاف الخدمات غير الضرورية عبر msconfig.</li>
+<li style="font-size: 24px; font-weight: bold;">تشغيل فحص الفيروسات وإزالة الملفات الضارة.</li>
+</ul>
+</section>
+<section class="معلومات" id="about-me">
+<h2>عنّي - About Me 💡</h2>
+<p>أنا Mido Saleh، مطور ومهتم بألعاب الكمبيوتر والبلايستيشن، وحل مشاكل الأجهزة والبرمجيات.</p>
+<p>تابعني على إنستغرام: <a href="https://www.instagram.com/mido_saleh_1/" target="_blank">@mido_saleh_1</a></p>
+<p>وتابعني على تيك توك: <a href="https://www.tiktok.com/@mohamed_saleh_dex" target="_blank">@mohamed_saleh_dex</a></p>
+</section>
+<footer>mohamed saleh</footer>
+<script>
+        function toggleMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+</html>
